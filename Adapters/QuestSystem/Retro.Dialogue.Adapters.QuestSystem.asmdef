@@ -1,0 +1,25 @@
+{
+    "name": "Retro.Dialogue.Adapters.QuestSystem",
+    "rootNamespace": "Retro.Dialogue.Adapters.QuestSystem",
+    "references": [
+        "Retro.Dialogue",
+        "Retro.QuestSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "RETRO_DIALOGUE_QUESTSYSTEM"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.retro.questsystem",
+            "expression": "",
+            "define": "RETRO_DIALOGUE_QUESTSYSTEM"
+        }
+    ],
+    "noEngineReferences": false
+}

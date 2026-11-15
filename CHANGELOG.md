@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.0] - 2026-11-15
+### Added
+- Choice-driven dialogue with conditional availability, selectable follow-ups, and reusable ScriptableObject conditions/effects.
+- Optional QuestSystem adapter for story-flag conditions and effects.
+- Choice navigation through an optional host action, with keyboard fallbacks.
+
 ## [0.3.0] - 2026-10-16
 ### Added
 - `WorldBoundsDialogueWarning` (FirstPersonController adapter): shows a line on the black screen after the controller's `WorldBoundsWarden` returns the player to the path.

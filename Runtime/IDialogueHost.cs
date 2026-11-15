@@ -11,6 +11,9 @@ namespace Retro.Dialogue
         /// <summary>Pressed to finish the current line, then to advance. Null if it can't be found.</summary>
         InputAction AdvanceAction { get; }
 
+        /// <summary>Optional 2D navigation action for dialogue choices. Null uses keyboard arrows or W/S.</summary>
+        InputAction NavigateAction => null;
+
         /// <summary>Key shown in the hint, e.g. "E".</summary>
         string AdvanceKeyLabel { get; }
 

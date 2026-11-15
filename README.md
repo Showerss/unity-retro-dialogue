@@ -9,7 +9,7 @@ This repo's root is the package root.
 - **Local (editable):** add the following to `Packages/manifest.json`:
   `"com.retro.dialogue": "file:../../unity-retro-dialogue"` (path relative to `Packages/`).
 - **Git URL:** Package Manager > + > *Add package from git URL* >
-  `https://github.com/Showerss/unity-retro-dialogue.git#v0.2.0`
+  `https://github.com/Showerss/unity-retro-dialogue.git#v0.4.0`
 
 Requires Unity 6000.0+, Input System, and uGUI (TextMeshPro).
 
@@ -79,6 +79,15 @@ Tags can wrap emphasis (`<em><angry>no</angry></em>`), but animation/mood tags m
 2. **Dialogue:** *Create > Retro > Dialogue*. Set the speaker name and lines, and assign the voice.
 3. **Box:** put a `DialogueBoxUI` on a canvas object. Add a `Typewriter` that points at the body `TMP_Text`, a `SpeechVoicePlayer` with its `AudioSource`, and `DialogueTextEffects` on the body text. Then wire the panel, speaker text, typewriter and continue text.
 4. **Player:** something must implement `IDialogueHost`. With `com.firstperson.controller`, add `FpcDialogueHost` to the player and `Talkable` to NPCs. The adapter assembly compiles only when that package is present.
+
+## Choices
+
+1. Add two to four entries to a dialogue asset's **Choices** list. Set each **Label** and optional **Next** dialogue; leaving **Next** empty ends the conversation.
+2. Create `DialogueCondition` and `DialogueEffect` ScriptableObject assets for reusable requirements and consequences. Every condition on a choice must pass before it is shown; effects run once when the player confirms it.
+3. Keep game-system references out of the dialogue core. Put integrations in `Adapters/<System>/`, with an assembly definition constrained by that optional package. The optional QuestSystem adapter supplies `FlagCondition` and `SetFlagEffect`; flags use the quest system's normal save participant.
+4. The UI displays choices after the final line finishes. Up/down or W/S moves the highlight, the host's advance action confirms, and 1–4 select directly. A host may supply an optional 2D `NavigateAction`; otherwise keyboard navigation is used.
+
+The UI raises `ChoiceSelected(DialogueDefinition, int)` with the source dialogue and authored choice index for game-specific reactions. Chaining to **Next** happens in the already-open box, so the dialogue host stays locked and focused.
 
 ## Placeholder voice
 

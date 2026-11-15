@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 namespace Retro.Dialogue
 {
@@ -21,10 +22,15 @@ namespace Retro.Dialogue
         [TextArea(2, 5)]
         [SerializeField] private string[] _lines = new string[0];
 
+        [Tooltip("Choices shown after the final line has finished typing. No available choices closes the conversation.")]
+        [SerializeField] private DialogueChoice[] _choices = Array.Empty<DialogueChoice>();
+
         public string SpeakerName => _speakerName;
         public SpeechVoice Voice => _voice;
         public DialogueMood Mood => _mood;
         public int LineCount => _lines != null ? _lines.Length : 0;
         public string GetLine(int index) => _lines[index];
+        public int ChoiceCount => _choices != null ? _choices.Length : 0;
+        public DialogueChoice GetChoice(int index) => _choices[index];
     }
 }
