@@ -1,0 +1,13 @@
+{
+    "name": "Retro.Dialogue.Tests",
+    "rootNamespace": "Retro.Dialogue.Tests",
+    "references": [
+        "Retro.Dialogue"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

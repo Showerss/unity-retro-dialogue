@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.0] - 2026-11-21
+### Added
+- `DialogueDefinition` **Continue To**: opens another dialogue after the last line when no choice is available, so a conversation can change speaker without a menu.
+- `DialogueDefinition` **On Start** effects, applied each time the dialogue is shown.
+- `DialogueFlow` helper and EditMode tests (`Tests/Editor`).
+
 ## [0.4.0] - 2026-11-15
 ### Added
 - Choice-driven dialogue with conditional availability, selectable follow-ups, and reusable ScriptableObject conditions/effects.

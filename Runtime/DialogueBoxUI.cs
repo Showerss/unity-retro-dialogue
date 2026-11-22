@@ -139,6 +139,7 @@ namespace Retro.Dialogue
 
             SetDialoguePresentation(dialogue);
             _panel.SetActive(true);
+            DialogueFlow.Enter(dialogue);
             ShowLine();
         }
 
@@ -186,7 +187,12 @@ namespace Retro.Dialogue
 
             _lineIndex++;
             if (_lineIndex < _dialogue.LineCount) ShowLine();
-            else Close(restoreImmediately: false);
+            else
+            {
+                DialogueDefinition follow = DialogueFlow.FollowAfterLastLine(_dialogue, _choiceMenu);
+                if (follow != null && follow.LineCount > 0) SwitchTo(follow);
+                else Close(restoreImmediately: false);
+            }
         }
 
         private void HandleNavigate(InputAction.CallbackContext context)
@@ -222,11 +228,17 @@ namespace Retro.Dialogue
                 return;
             }
 
-            _dialogue = selection.Next;
+            SwitchTo(selection.Next);
+        }
+
+        private void SwitchTo(DialogueDefinition next)
+        {
+            _dialogue = next;
             _lineIndex = 0;
             _openedFrame = Time.frameCount;
             _choiceMenu = null;
             SetDialoguePresentation(_dialogue);
+            DialogueFlow.Enter(_dialogue);
             ShowLine();
         }
 
@@ -265,7 +277,8 @@ namespace Retro.Dialogue
                 }
             }
 
-            _continueText.text = $"[{_host.AdvanceKeyLabel}] {(isLast ? _closeLabel : _moreLabel)}";
+            bool closes = isLast && DialogueFlow.FollowAfterLastLine(_dialogue, _choiceMenu) == null;
+            _continueText.text = $"[{_host.AdvanceKeyLabel}] {(closes ? _closeLabel : _moreLabel)}";
         }
 
         private void ShowChoices()

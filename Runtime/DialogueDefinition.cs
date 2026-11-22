@@ -25,6 +25,12 @@ namespace Retro.Dialogue
         [Tooltip("Choices shown after the final line has finished typing. No available choices closes the conversation.")]
         [SerializeField] private DialogueChoice[] _choices = Array.Empty<DialogueChoice>();
 
+        [Tooltip("Opened after the last line when no choice is available. Empty closes the box.")]
+        [SerializeField] private DialogueDefinition _continueTo;
+
+        [Tooltip("Applied when this dialogue is shown.")]
+        [SerializeField] private DialogueEffect[] _onStart = Array.Empty<DialogueEffect>();
+
         public string SpeakerName => _speakerName;
         public SpeechVoice Voice => _voice;
         public DialogueMood Mood => _mood;
@@ -32,5 +38,8 @@ namespace Retro.Dialogue
         public string GetLine(int index) => _lines[index];
         public int ChoiceCount => _choices != null ? _choices.Length : 0;
         public DialogueChoice GetChoice(int index) => _choices[index];
+        public DialogueDefinition ContinueTo => _continueTo;
+        public int OnStartEffectCount => _onStart != null ? _onStart.Length : 0;
+        public DialogueEffect GetOnStartEffect(int index) => _onStart[index];
     }
 }
