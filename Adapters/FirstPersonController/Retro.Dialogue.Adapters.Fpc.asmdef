@@ -4,7 +4,9 @@
     "references": [
         "Retro.Dialogue",
         "FirstPersonController",
-        "Unity.InputSystem"
+        "Retro.Interaction",
+        "Unity.InputSystem",
+        "Retro.Player"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
